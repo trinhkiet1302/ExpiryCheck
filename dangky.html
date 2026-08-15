@@ -38,11 +38,11 @@
                 <i class="fa-solid fa-lock"></i>
                 <input type = "password" id="confirmPassword" placeholder = "Nhập lại mật khẩu" required data-i18n-placeholder="register_confirm_password_ph">
             </div>
-            <p class = "error-msg" id = "errorMsg">
-               <button type = "submit" data-i18n="register_submit_btn">
+            <p class="error-msg" id="errorMsg"></p>
+
+                <button type="submit" data-i18n="register_submit_btn">
                     Đăng ký
                 </button>
-            <p>
                 <span data-i18n="register_has_account">Đã có tài khoản</span>
                 <a href = "dangnhap.html" data-i18n="register_login_link">Đăng nhập</a>
             </p>
@@ -52,35 +52,61 @@
     <script src = "auth.js"></script>
     <script src = "theme.js"></script>
     <script>
-        document.getElementById("registerForm").addEventListener("submit", function(e) {
-            e.preventDefault();
-            // lấy dữ liệu người dùng nhập
-            const fullName = document.getElementById("fullName").value.trim();
-            const username = document.getElementById("username").value.trim();
-            const email = document.getElementById("email").value.trim();
-            const password = document.getElementById("password").value.trim();
-            const confirmPassword = document.getElementById("confirmPassword").value;
-            const errorEl = document.getElementById("errorMsg");
-            errorEl.textContent = " ";
-            if(!fullName || !username || !email || !password || !confirmPassword) {
-                errorEl.textContent = "Vui lòng nhập đủ thông tin";
-                return;
-            }
-            if(password.length <= 6) {
-                errorEl.textContent = "Vui lòng nhập mật khẩu trên 6 ký tự";
-                return;
-            }
-            if(password != confirmPassword) {
-                errorEl.textContent = "Mật khẩu không khớp";
-                return;
-            }
-            const result = registerUser(fullName, username, email, password);
-            if(!result.success) {
-                errorEl.textContent = result.message;
-                return;
-            }
-            window.location.href = "index.html";
-        });
+        document.getElementById("registerForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const fullName = document.getElementById("fullName").value.trim();
+    const username = document.getElementById("username").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const passwordInput = document.getElementById("password");
+    const confirmPasswordInput = document.getElementById("confirmPassword");
+
+    const password = passwordInput.value;
+    const confirmPassword = confirmPasswordInput.value;
+
+    const errorEl = document.getElementById("errorMsg");
+
+    errorEl.textContent = "";
+
+    // Kiểm tra các ô bị bỏ trống
+    if (!fullName || !username || !email || !password || !confirmPassword) {
+        errorEl.textContent = "Vui lòng nhập đầy đủ thông tin.";
+        return;
+    }
+    if (password.length < 6) {
+        errorEl.textContent = "Mật khẩu phải có ít nhất 6 ký tự.";
+
+        passwordInput.value = "";
+        confirmPasswordInput.value = "";
+
+        passwordInput.focus();
+        return;
+    }
+
+    if (password !== confirmPassword) {
+        errorEl.textContent = "Mật khẩu không khớp.";
+        confirmPasswordInput.value = "";
+        confirmPasswordInput.focus();
+
+        return;
+    }
+
+    // Đăng ký
+    const result = registerUser(
+        fullName,
+        username,
+        email,
+        password
+    );
+
+    if (!result.success) {
+        errorEl.textContent = result.message;
+        return;
+    }
+
+    // Đăng ký thành công
+    window.location.href = "index.html";
+});
     </script>
 </body>
 </html>

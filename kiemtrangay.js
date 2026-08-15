@@ -216,10 +216,17 @@ async function lookupProductByBarcode(barcode) {
   console.log("================================");
   console.log("ĐANG TÌM MÃ:", barcode);
   console.log("================================");
+
+  // Chuẩn hóa mã
+  barcode = String(barcode).trim();
+
+  // ==========================================
+  // 1. TÌM TRONG DATABASE LOCAL CỦA EXPIRYCHECK
+  // ==========================================
   const localName = getLocalBarcodeName(barcode);
 
   if (localName) {
-    console.log("Tìm thấy trong dữ liệu local:", localName);
+    console.log("✅ Tìm thấy Local:", localName);
 
     return {
       name: localName,
@@ -227,22 +234,88 @@ async function lookupProductByBarcode(barcode) {
     };
   }
 
-  try {
-    const url = `https://world.openfoodfacts.org/api/v3/product/${encodeURIComponent(barcode)}?product_type=all&lc=vi&cc=vn`;
+  // ==========================================
+  // 2. TÌM TRONG CÁC SẢN PHẨM ĐÃ LƯU
+  // ==========================================
+  const savedProducts = getSavedProducts();
 
-    console.log("Gọi Open Food Facts:");
-    console.log(url);
+  const savedProduct = savedProducts.find(
+    (product) => String(product.barcode || "").trim() === barcode
+  );
+
+  if (savedProduct) {
+    console.log("✅ Tìm thấy sản phẩm đã lưu:", savedProduct.name);
+
+    saveLocalBarcodeName(barcode, savedProduct.name);
+
+    return {
+      name: savedProduct.name,
+      source: "ExpiryCheck",
+    };
+  }
+
+  // ==========================================
+  // 3. TRA UPC.DEV
+  // ==========================================
+  try {
+    console.log("🌎 Đang tra UPC.dev...");
+
+    const response = await fetch(
+      `https://upc.dev/v1/product/${encodeURIComponent(barcode)}`
+    );
+
+    console.log("UPC.dev HTTP:", response.status);
+
+    if (response.ok) {
+      const data = await response.json();
+
+      console.log("UPC.dev:", data);
+
+      if (data && data.data) {
+        const product = data.data;
+
+        const name =
+          product.name ||
+          product.title ||
+          product.product_name ||
+          product.brand;
+
+        if (name) {
+          console.log("✅ UPC.dev tìm thấy:", name);
+
+          saveLocalBarcodeName(barcode, name);
+
+          return {
+            name: name,
+            source: "UPC.dev",
+          };
+        }
+      }
+    }
+  } catch (error) {
+    console.log("⚠️ UPC.dev không tìm được:", error);
+  }
+
+  // ==========================================
+  // 4. TRA OPEN FOOD FACTS
+  // ==========================================
+  try {
+    console.log("🍔 Đang tra Open Food Facts...");
+
+    const url =
+      `https://world.openfoodfacts.org/api/v3/product/` +
+      `${encodeURIComponent(barcode)}?product_type=all&lc=vi&cc=vn`;
 
     const response = await fetch(url);
 
-    console.log("HTTP:", response.status);
+    console.log("Open Food Facts HTTP:", response.status);
 
     if (response.ok) {
       const data = await response.json();
 
       console.log("Open Food Facts:", data);
 
-      if (data.product) {
+      if (data && data.product) {
         const product = data.product;
 
         const name =
@@ -251,10 +324,11 @@ async function lookupProductByBarcode(barcode) {
           product.product_name ||
           product.generic_name_vi ||
           product.generic_name ||
-          product.abbreviated_product_name ||
           product.brands;
 
         if (name) {
+          console.log("✅ Open Food Facts tìm thấy:", name);
+
           saveLocalBarcodeName(barcode, name);
 
           return {
@@ -265,15 +339,16 @@ async function lookupProductByBarcode(barcode) {
       }
     }
   } catch (error) {
-    console.error("Lỗi Open Food Facts:", error);
+    console.log("⚠️ Open Food Facts lỗi:", error);
   }
 
-  // Không tìm thấy sản phẩm
-  console.log("Không tìm thấy sản phẩm với mã:", barcode);
+  // ==========================================
+  // 5. KHÔNG TÌM THẤY
+  // ==========================================
+  console.log("❌ Không tìm thấy mã:", barcode);
 
   return null;
 }
-
 function showToast(message, duration = 3000) {
   const toast = document.getElementById("toast");
   if (!toast) {
