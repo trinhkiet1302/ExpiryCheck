@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="ExpiryCheck.jpg" />
+    <title>Trung Tâm Hỗ Trợ & Quy Định Sử Dụng - ExpiryCheck</title>
+    <link rel="stylesheet" href="hotro.css" />
+    <link rel="stylesheet" href="common.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+  </head>
+  <body>
+    <header>
+      <div class="navbar">
+        <div class="logo">
+          <i class="fa-regular fa-calendar-check"></i>
+          <span>ExpiryCheck</span>
+        </div>
+        <nav>
+          <ul class="nav-links">
+            <li><a href="index.html">Trang Chủ</a></li>
+            <li><a href="kiemtrahsd.html">Kiểm Tra Ngay</a></li>
+            <li><a href="tinhnang.html">Tính Năng</a></li>
+            <li><a href="huongdan.html">Hướng Dẫn</a></li>
+            <li><a href="gioithieu.html">Giới Thiệu</a></li>
+          </ul>
+        </nav>
+        <div id="navAuth">
+          <div class="user-menu" id="userChip">
+            <i class="fa-solid fa-circle-user"></i>
+            <span id="headerGreeting">Xin chào, ...</span>
+          </div>
+          <button class="logoutBtn" id="logoutBtn">Đăng xuất</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="support-hero">
+      <h1 data-i18n="support_hero_title">Trung Tâm Hỗ Trợ</h1>
+      <p data-i18n="support_hero_desc">
+        Giải đáp thắc mắc, hướng dẫn liên hệ và quy định sử dụng dịch vụ của
+        ExpiryCheck.
+      </p>
+    </section>
+
+    <main>
+      <div class="tab-bar">
+        <button
+          class="tab-btn active"
+          id="btn-tab-support"
+          onclick="switchTab('support')"
+        >
+          <i class="fa-solid fa-headset"></i> <span data-i18n="support_tab_support">Trung Tâm Hỗ Trợ</span>
+        </button>
+        <button
+          class="tab-btn"
+          id="btn-tab-terms"
+          onclick="switchTab('terms')"
+        >
+          <i class="fa-solid fa-file-contract"></i> <span data-i18n="support_tab_terms">Quy Định Sử Dụng</span>
+        </button>
+      </div>
+
+      <!-- ================= TRUNG TÂM HỖ TRỢ ================= -->
+      <div class="tab-panel active" id="panel-support">
+        <div class="support-grid">
+          <div class="support-card">
+            <div class="icon"><i class="fa-solid fa-book-open"></i></div>
+            <h3 data-i18n="support_card1_title">Hướng dẫn sử dụng</h3>
+            <p data-i18n="support_card1_desc">Xem hướng dẫn từng bước để bắt đầu với ExpiryCheck.</p>
+            <a href="huongdan.html" data-i18n="support_card1_link">Xem hướng dẫn →</a>
+          </div>
+          <div class="support-card">
+            <div class="icon"><i class="fa-solid fa-envelope"></i></div>
+            <h3 data-i18n="support_card2_title">Gửi góp ý</h3>
+            <p data-i18n="support_card2_desc">Đóng góp ý kiến để chúng tôi cải thiện sản phẩm mỗi ngày.</p>
+            <a
+              href="https://docs.google.com/forms/d/e/1FAIpQLSf_Jkq19RC2cjsyxK_dKVbJLdOZYjrCzTkqmpRvk34YoRPH7g/viewform"
+              target="_blank"
+              data-i18n="support_card2_link"
+              >Điền biểu mẫu →</a
+            >
+          </div>
+          <div class="support-card">
+            <div class="icon"><i class="fa-solid fa-user-gear"></i></div>
+            <h3 data-i18n="support_card3_title">Cài đặt tài khoản</h3>
+            <p data-i18n="support_card3_desc">Cập nhật thông tin cá nhân, đổi mật khẩu hoặc xóa tài khoản.</p>
+            <a href="caidat.html" data-i18n="support_card3_link">Đi tới cài đặt →</a>
+          </div>
+        </div>
+
+        <div class="faq-panel">
+          <div class="faq-item">
+            <div class="faq-question">
+              <span data-i18n="support_faq1_q">Làm sao để thêm sản phẩm vào danh sách theo dõi?</span>
+              <i class="fa-solid fa-chevron-down arrow"></i>
+            </div>
+            <div class="faq-answer" data-i18n-html="support_faq1_a_html">
+              Vào mục <b>Kiểm Tra Ngay</b>, nhập hoặc quét mã sản phẩm, sau đó
+              nhấn <b>Lưu sản phẩm</b>. Sản phẩm sẽ xuất hiện trong mục
+              <b>Tính Năng</b>.
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">
+              <span data-i18n="support_faq2_q">Không quét được mã vạch thì phải làm sao?</span>
+              <i class="fa-solid fa-chevron-down arrow"></i>
+            </div>
+            <div class="faq-answer" data-i18n-html="support_faq2_a_html">
+              Bạn có thể chuyển sang tab <b>Nhập Thủ Công</b> để nhập tên sản
+              phẩm, ngày sản xuất và hạn sử dụng trực tiếp.
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">
+              <span data-i18n="support_faq3_q">ExpiryCheck có lưu dữ liệu của tôi trên máy chủ không?</span>
+              <i class="fa-solid fa-chevron-down arrow"></i>
+            </div>
+            <div class="faq-answer" data-i18n="support_faq3_a">
+              Không. Toàn bộ dữ liệu tài khoản và sản phẩm được lưu cục bộ
+              ngay trên trình duyệt của bạn (localStorage), ExpiryCheck không
+              gửi dữ liệu này lên máy chủ nào khác.
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">
+              <span data-i18n="support_faq4_q">Tôi quên mật khẩu thì làm thế nào?</span>
+              <i class="fa-solid fa-chevron-down arrow"></i>
+            </div>
+            <div class="faq-answer" data-i18n="support_faq4_a">
+              Hiện tại hệ thống chưa hỗ trợ khôi phục mật khẩu tự động. Vui
+              lòng liên hệ với ADK Team qua biểu mẫu góp ý để được hỗ trợ.
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">
+              <span data-i18n="support_faq5_q">Làm sao để đổi chế độ sáng/tối hoặc ngôn ngữ?</span>
+              <i class="fa-solid fa-chevron-down arrow"></i>
+            </div>
+            <div class="faq-answer" data-i18n-html="support_faq5_a_html">
+              Nhấn vào biểu tượng bánh răng <i class="fa-solid fa-gear"></i>
+              cạnh nút <b>Đăng xuất</b> ở góc trên bên phải để mở menu
+              <b>Cài đặt nhanh</b>.
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div>
+            <h3 data-i18n="support_contact_title">Vẫn cần trợ giúp?</h3>
+            <p data-i18n="support_contact_desc">Đội ngũ ADK Team luôn sẵn sàng lắng nghe bạn.</p>
+          </div>
+          <a
+            href="https://docs.google.com/forms/d/e/1FAIpQLSf_Jkq19RC2cjsyxK_dKVbJLdOZYjrCzTkqmpRvk34YoRPH7g/viewform"
+            target="_blank"
+            class="btn-feedback"
+            data-i18n="support_contact_btn"
+          >
+            Liên hệ ngay
+          </a>
+        </div>
+      </div>
+
+      <!-- ================= QUY ĐỊNH SỬ DỤNG ================= -->
+      <div class="tab-panel" id="panel-terms">
+        <div class="terms-box">
+          <span class="updated"
+            ><i class="fa-solid fa-clock"></i> <span data-i18n="terms_updated">Cập nhật lần cuối: 08/2026</span></span
+          >
+
+          <div class="terms-section">
+            <h2><i class="fa-solid fa-circle-info"></i> <span data-i18n="terms_s1_title">1. Giới thiệu chung</span></h2>
+            <p data-i18n="terms_s1_body">
+              Khi truy cập và sử dụng ExpiryCheck, bạn đồng ý tuân thủ các
+              điều khoản dưới đây. Vui lòng đọc kỹ trước khi sử dụng dịch vụ.
+            </p>
+          </div>
+
+          <div class="terms-section">
+            <h2><i class="fa-solid fa-user-check"></i> <span data-i18n="terms_s2_title">2. Tài khoản người dùng</span></h2>
+            <ul>
+              <li data-i18n="terms_s2_i1">Bạn chịu trách nhiệm bảo mật tên đăng nhập và mật khẩu của mình.</li>
+              <li data-i18n="terms_s2_i2">Không chia sẻ tài khoản cho người khác sử dụng.</li>
+              <li data-i18n="terms_s2_i3">Thông tin đăng ký cần chính xác và trung thực.</li>
+            </ul>
+          </div>
+
+          <div class="terms-section">
+            <h2><i class="fa-solid fa-database"></i> <span data-i18n="terms_s3_title">3. Dữ liệu và quyền riêng tư</span></h2>
+            <p data-i18n="terms_s3_body">
+              Dữ liệu tài khoản và danh sách sản phẩm được lưu trữ cục bộ
+              trên trình duyệt của bạn (localStorage) và không được chia sẻ
+              cho bên thứ ba. Việc xóa dữ liệu trình duyệt hoặc xóa tài khoản
+              sẽ làm mất toàn bộ dữ liệu đã lưu và không thể khôi phục.
+            </p>
+          </div>
+
+          <div class="terms-section">
+            <h2><i class="fa-solid fa-triangle-exclamation"></i> <span data-i18n="terms_s4_title">4. Giới hạn trách nhiệm</span></h2>
+            <p data-i18n="terms_s4_body">
+              ExpiryCheck hỗ trợ tính toán và nhắc nhở hạn sử dụng dựa trên
+              thông tin do người dùng nhập hoặc tra cứu tự động. Chúng tôi
+              không chịu trách nhiệm cho các thiệt hại phát sinh từ việc sử
+              dụng sản phẩm đã hết hạn nếu thông tin nhập vào không chính xác.
+            </p>
+          </div>
+
+          <div class="terms-section">
+            <h2><i class="fa-solid fa-scale-balanced"></i> <span data-i18n="terms_s5_title">5. Hành vi bị cấm</span></h2>
+            <ul>
+              <li data-i18n="terms_s5_i1">Sử dụng website vào mục đích trái pháp luật.</li>
+              <li data-i18n="terms_s5_i2">Can thiệp, phá hoại hoặc gây ảnh hưởng đến hoạt động của hệ thống.</li>
+              <li data-i18n="terms_s5_i3">Sao chép, phân phối lại nội dung của ExpiryCheck khi chưa được cho phép.</li>
+            </ul>
+          </div>
+
+          <div class="terms-section">
+            <h2><i class="fa-solid fa-rotate"></i> <span data-i18n="terms_s6_title">6. Thay đổi điều khoản</span></h2>
+            <p data-i18n="terms_s6_body">
+              ADK Team có thể cập nhật quy định sử dụng theo thời gian. Phiên
+              bản mới nhất sẽ luôn được hiển thị tại trang này.
+            </p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="auth.js"></script>
+    <script src="theme.js"></script>
+    <script src="userinfo.js"></script>
+    <script>
+      function switchTab(tab) {
+        document
+          .querySelectorAll(".tab-btn")
+          .forEach((b) => b.classList.remove("active"));
+        document
+          .querySelectorAll(".tab-panel")
+          .forEach((p) => p.classList.remove("active"));
+        document.getElementById("btn-tab-" + tab).classList.add("active");
+        document.getElementById("panel-" + tab).classList.add("active");
+      }
+
+      document.querySelectorAll(".faq-question").forEach((q) => {
+        q.addEventListener("click", () => {
+          q.parentElement.classList.toggle("active");
+        });
+      });
+
+      document.addEventListener("DOMContentLoaded", () => {
+        document.querySelectorAll("a").forEach((link) => {
+          const href = link.getAttribute("href");
+          if (
+            href &&
+            !href.startsWith("#") &&
+            !href.startsWith("http") &&
+            !link.target
+          ) {
+            link.addEventListener("click", (e) => {
+              e.preventDefault();
+              document.body.classList.add("fade-out");
+              setTimeout(() => {
+                window.location.href = href;
+              }, 300);
+            });
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

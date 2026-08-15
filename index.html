@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="common.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+    <title>ExpiryCheck – Website Kiểm Tra Hạn Sử Dụng Của Sản Phẩm</title>
+  </head>
+  <body>
+    <header class="header">
+      <div class="navbar">
+        <div class="logo">
+          <i class="fa-regular fa-calendar-check"></i>
+          <span>ExpiryCheck</span>
+        </div>
+        <nav>
+          <ul class="nav-links">
+            <li><a href="index.html" class="active">Trang Chủ</a></li>
+
+            <li>
+              <a href="kiemtrahsd.html" class="require-login">
+                Kiểm Tra Ngay
+              </a>
+            </li>
+
+            <li>
+              <a href="tinhnang.html" class="require-login"> Tính Năng </a>
+            </li>
+
+            <li>
+              <a href="huongdan.html" class="require-login"> Hướng Dẫn </a>
+            </li>
+
+            <li>
+              <a href="gioithieu.html" class="require-login"> Giới Thiệu </a>
+            </li>
+          </ul>
+        </nav>
+        <div id="navAuth">
+          <a class="nutBam" href="dangnhap.html">Đăng Nhập | Đăng Ký</a>
+        </div>
+      </div>
+      <div class="hero">
+        <div class="hero-text">
+          <h1 data-i18n="home_hero_title">
+            Kiểm Tra Hạn Sử Dụng Nhanh Chóng & An Toàn
+          </h1>
+          <p data-i18n="home_hero_desc">
+            ExpiryCheck giúp bạn quản lý, kiểm tra hạn sử dụng của sản phẩm một
+            cách dễ dàng
+          </p>
+          <a href="kiemtrahsd.html" class="kiemtra require-login">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <span data-i18n="check">Kiểm Tra Ngay</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <section class="features">
+      <h2 data-i18n="home_features_title">Tính Năng Nổi Bật</h2>
+      <div class="cards">
+        <div class="card feature-link">
+          <i class="fa-solid fa-barcode"></i>
+          <h3 data-i18n="home_feature1_title">Kiểm tra sản phẩm</h3>
+          <p data-i18n="home_feature1_desc">
+            Kiểm tra hạn sử dụng nhanh chóng và chính xác
+          </p>
+        </div>
+        <div class="card feature-link">
+          <i class="fa-solid fa-bell"></i>
+          <h3 data-i18n="home_feature2_title">Nhắc Nhở Hạn Dùng</h3>
+          <p data-i18n="home_feature2_desc">
+            Nhận thông báo khi sản phẩm hết hạn
+          </p>
+        </div>
+        <div class="card feature-link">
+          <i class="fa-solid fa-box"></i>
+          <h3 data-i18n="home_feature3_title">Quản Lý Sản Phẩm</h3>
+          <p data-i18n="home_feature3_desc">
+            Lưu trữ và theo dõi danh sách sản phẩm
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="reviews" id="reviewsSection">
+      <h2 data-i18n="home_reviews_title">Đánh Giá Từ Người Dùng</h2>
+      <p class="reviews-subtitle" data-i18n="home_reviews_subtitle">
+        Cảm nhận thực tế từ cộng đồng người dùng bảo vệ sức khỏe mỗi ngày.
+      </p>
+
+      <div class="review-summary" id="reviewSummary"></div>
+
+      <div class="review-layout">
+        <div class="review-form-wrap" id="reviewFormWrap"></div>
+        <div class="review-list" id="reviewList"></div>
+      </div>
+    </section>
+
+    <footer>
+      <p>
+        <i class="fa-regular fa-copyright"></i>
+        <span data-i18n="footer_text"
+          >2026 ExpiryCheck - Website Kiểm Tra Hạn Sử Dụng Của Sản Phẩm</span
+        >
+      </p>
+    </footer>
+    <!-- LOGIN REQUIRED MODAL -->
+    <div class="login-overlay" id="loginRequiredModal">
+      <div class="login-modal">
+        <div class="login-icon">
+          <i class="fa-solid fa-lock"></i>
+        </div>
+
+        <h3 data-i18n="login_required_title">Vui lòng đăng nhập</h3>
+
+        <p data-i18n="login_required_desc">
+          Vui lòng đăng nhập để tiếp tục sử dụng dịch vụ.
+        </p>
+
+        <div class="login-modal-buttons">
+          <a href="dangnhap.html" class="btn-login">
+            <i class="fa-solid fa-right-to-bracket"></i>
+            <span data-i18n="login_required_btn">Đăng nhập</span>
+          </a>
+
+          <button
+            type="button"
+            class="btn-home"
+            id="closeLoginModal"
+            data-i18n="login_required_home"
+          >
+            Về trang chủ
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- THÔNG TIN NGƯỜI DÙNG -->
+    <div class="overlay" id="userOverlay">
+      <div class="modal">
+        <div class="modal-head">
+          <h3 data-i18n="user_modal_title">Thông tin người dùng</h3>
+          <button class="modal-close" id="closeUserModal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="uinfo-avatar" id="uinfoAvatar">ND</div>
+          <div class="uinfo-row">
+            <span data-i18n="user_modal_fullname">Họ và tên</span
+            ><span id="uinfoName">—</span>
+          </div>
+          <div class="uinfo-row">
+            <span data-i18n="user_modal_username">Tên đăng nhập</span
+            ><span id="uinfoUsername">—</span>
+          </div>
+          <div class="uinfo-row">
+            <span data-i18n="user_modal_email">Email</span
+            ><span id="uinfoEmail">—</span>
+          </div>
+          <div class="uinfo-row">
+            <span data-i18n="user_modal_role">Vai trò</span
+            ><span id="uinfoRole">—</span>
+          </div>
+          <div class="uinfo-row">
+            <span data-i18n="user_modal_joindate">Ngày tham gia</span
+            ><span id="uinfoJoinDate">—</span>
+          </div>
+          <div class="uinfo-row">
+            <span data-i18n="user_modal_count">Số sản phẩm đang quản lý</span
+            ><span id="uinfoCount">0</span>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button
+            class="btn-ghost"
+            id="closeUserBtn2"
+            data-i18n="user_modal_close"
+          >
+            Đóng
+          </button>
+        </div>
+      </div>
+    </div>
+    <script src="auth.js"></script>
+    <script src="theme.js"></script>
+    <script src="userinfo.js"></script>
+    <script src="reviews.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const loginModal = document.getElementById("loginRequiredModal");
+        const closeLoginModal = document.getElementById("closeLoginModal");
+
+        document.querySelectorAll(".require-login").forEach((link) => {
+          link.addEventListener("click", (e) => {
+            const user =
+              typeof getCurrentUser === "function" ? getCurrentUser() : null;
+            if (user) {
+              return;
+            }
+
+            e.preventDefault();
+
+            if (loginModal) {
+              loginModal.classList.add("show");
+            }
+          });
+        });
+
+        if (closeLoginModal) {
+          closeLoginModal.addEventListener("click", () => {
+            window.location.href = "index.html";
+          });
+        }
+
+        if (loginModal) {
+          loginModal.addEventListener("click", (e) => {
+            if (e.target === loginModal) {
+              loginModal.classList.remove("show");
+            }
+          });
+        }
+
+        document.querySelectorAll("a").forEach((link) => {
+          const href = link.getAttribute("href");
+
+          if (
+            !href ||
+            href.startsWith("#") ||
+            href.startsWith("http") ||
+            link.target ||
+            link.classList.contains("require-login")
+          ) {
+            return;
+          }
+
+          link.addEventListener("click", (e) => {
+            e.preventDefault();
+
+            document.body.classList.add("fade-out");
+            setTimeout(() => {
+              window.location.href = href;
+            }, 300);
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

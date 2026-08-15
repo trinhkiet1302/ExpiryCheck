@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="ExpiryCheck.jpg" />
+    <title>Cài Đặt Tài Khoản - ExpiryCheck</title>
+
+    <link rel="stylesheet" href="caidat.css" />
+
+    <link rel="stylesheet" href="common.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+  </head>
+  <body>
+    <header>
+      <div class="navbar">
+        <div class="logo">
+          <i class="fa-regular fa-calendar-check"></i>
+          <span>ExpiryCheck</span>
+        </div>
+        <nav>
+          <ul class="nav-links">
+            <li><a href="index.html">Trang Chủ</a></li>
+            <li><a href="kiemtrahsd.html">Kiểm Tra Ngay</a></li>
+            <li><a href="tinhnang.html">Tính Năng</a></li>
+            <li><a href="huongdan.html">Hướng Dẫn</a></li>
+            <li><a href="gioithieu.html">Giới Thiệu</a></li>
+          </ul>
+        </nav>
+        <div id="navAuth">
+          <div class="user-menu" id="userChip">
+            <i class="fa-solid fa-circle-user"></i>
+            <span id="headerGreeting">Xin chào, ...</span>
+          </div>
+          <button class="logoutBtn" id="logoutBtn">Đăng xuất</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="settings-hero">
+      <div class="badge">
+        <i class="fa-solid fa-gear"></i>
+        <span data-i18n="settings_badge">Quản lý tài khoản</span>
+      </div>
+      <h1 data-i18n="settings_hero_title">Cài Đặt</h1>
+      <p data-i18n="settings_hero_desc">
+        Cập nhật thông tin cá nhân, đổi mật khẩu và quản lý tài khoản của bạn.
+      </p>
+    </section>
+
+    <main>
+      <div class="settings-grid">
+        <div class="profile-card">
+          <div class="profile-avatar" id="profileAvatar">ND</div>
+          <h3 id="cardFullName">—</h3>
+          <p id="cardUsername">@—</p>
+          <div class="profile-stat">
+            <b id="cardProductCount">0</b>
+            <span data-i18n="settings_profile_stat">Sản phẩm đang quản lý</span>
+          </div>
+        </div>
+
+        <div class="panels">
+          <!-- THÔNG TIN CÁ NHÂN -->
+          <div class="panel">
+            <div class="panel-head">
+              <div class="icon"><i class="fa-solid fa-id-card"></i></div>
+              <div>
+                <h2 data-i18n="settings_panel1_title">Thông tin cá nhân</h2>
+                <span data-i18n="settings_panel1_desc"
+                  >Cập nhật họ tên và email của bạn</span
+                >
+              </div>
+            </div>
+            <p class="msg" id="profileMsg"></p>
+            <div class="panel-body">
+              <div class="field">
+                <label data-i18n="settings_username">Tên đăng nhập</label>
+                <input type="text" id="p_username" disabled />
+                <small data-i18n="settings_username_note"
+                  >Tên đăng nhập không thể thay đổi.</small
+                >
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label data-i18n="settings_fullname">Họ và tên</label>
+                  <input
+                    type="text"
+                    id="p_fullName"
+                    placeholder="Họ và tên"
+                    data-i18n-placeholder="settings_fullname_ph"
+                  />
+                </div>
+                <div class="field">
+                  <label data-i18n="settings_email">Email</label>
+                  <input
+                    type="email"
+                    id="p_email"
+                    placeholder="Email"
+                    data-i18n-placeholder="settings_email_ph"
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="panel-foot">
+              <button class="btn-primary" id="saveProfileBtn">
+                <i class="fa-solid fa-check"></i>
+                <span data-i18n="settings_save_profile">Lưu thay đổi</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- ĐỔI MẬT KHẨU -->
+          <div class="panel">
+            <div class="panel-head">
+              <div class="icon"><i class="fa-solid fa-lock"></i></div>
+              <div>
+                <h2 data-i18n="settings_panel2_title">Đổi mật khẩu</h2>
+                <span data-i18n="settings_panel2_desc"
+                  >Nên dùng mật khẩu trên 6 ký tự và không dùng lại mật khẩu
+                  cũ</span
+                >
+              </div>
+            </div>
+            <p class="msg" id="passwordMsg"></p>
+            <div class="panel-body">
+              <div class="field">
+                <label data-i18n="settings_old_password"
+                  >Mật khẩu hiện tại</label
+                >
+                <input
+                  type="password"
+                  id="p_oldPassword"
+                  placeholder="Mật khẩu hiện tại"
+                  data-i18n-placeholder="settings_old_password_ph"
+                />
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label data-i18n="settings_new_password">Mật khẩu mới</label>
+                  <input
+                    type="password"
+                    id="p_newPassword"
+                    placeholder="Mật khẩu mới"
+                    data-i18n-placeholder="settings_new_password_ph"
+                  />
+                </div>
+                <div class="field">
+                  <label data-i18n="settings_confirm_password"
+                    >Xác nhận mật khẩu mới</label
+                  >
+                  <input
+                    type="password"
+                    id="p_confirmPassword"
+                    placeholder="Nhập lại mật khẩu mới"
+                    data-i18n-placeholder="settings_confirm_password_ph"
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="panel-foot">
+              <button class="btn-primary" id="savePasswordBtn">
+                <i class="fa-solid fa-key"></i>
+                <span data-i18n="settings_change_password_btn"
+                  >Đổi mật khẩu</span
+                >
+              </button>
+            </div>
+          </div>
+          <div class="panel danger">
+            <div class="panel-head">
+              <div class="icon">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+              </div>
+              <div>
+                <h2 data-i18n="settings_danger_title">Xóa tài khoản</h2>
+                <span data-i18n="settings_danger_desc"
+                  >Toàn bộ dữ liệu và sản phẩm đã lưu sẽ bị xóa vĩnh viễn</span
+                >
+              </div>
+            </div>
+            <div class="panel-body">
+              <p
+                style="font-size: 14px; color: #4b6863; line-height: 1.7"
+                data-i18n="settings_danger_body"
+              >
+                Hành động này không thể hoàn tác. Tất cả sản phẩm bạn đã lưu
+                trong ExpiryCheck sẽ bị xóa cùng với tài khoản.
+              </p>
+            </div>
+            <div class="panel-foot">
+              <button class="btn-danger" id="openDeleteModal">
+                <i class="fa-solid fa-trash"></i>
+                <span data-i18n="settings_danger_btn"
+                  >Xóa tài khoản của tôi</span
+                >
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <!-- XÁC NHẬN XÓA TÀI KHOẢN -->
+    <div class="overlay" id="deleteOverlay">
+      <div class="modal">
+        <div class="modal-head">
+          <h3>
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <span data-i18n="settings_delete_modal_title"
+              >Xác nhận xóa tài khoản</span
+            >
+          </h3>
+          <button class="modal-close" id="closeDeleteModal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <span data-i18n="settings_delete_modal_body_html"
+            >Nhập mật khẩu để xác nhận xóa vĩnh viễn tài khoản</span
+          >
+          <b id="deleteUsernamePreview">—</b>
+          <span data-i18n="settings_delete_modal_suffix"
+            >và toàn bộ sản phẩm đã lưu.</span
+          >
+          <div class="field">
+            <label data-i18n="settings_delete_password_label">Mật khẩu</label>
+            <input
+              type="password"
+              id="deletePasswordInput"
+              placeholder="Nhập mật khẩu"
+              data-i18n-placeholder="settings_delete_password_ph"
+            />
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button
+            class="btn-ghost"
+            id="cancelDelete"
+            data-i18n="settings_delete_cancel"
+          >
+            Hủy
+          </button>
+          <button class="btn-danger" id="confirmDelete">
+            <i class="fa-solid fa-trash"></i>
+            <span data-i18n="settings_delete_confirm">Xóa vĩnh viễn</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- THÔNG TIN NGƯỜI DÙNG -->
+    <div class="overlay" id="userOverlay">
+      <div class="modal">
+        <div class="modal-head">
+          <h3 data-i18n="user_modal_title">Thông tin người dùng</h3>
+          <button class="modal-close" id="closeUserModal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="uinfo-avatar" id="uinfoAvatar">ND</div>
+          <div class="uinfo-row">
+            <span data-i18n="user_modal_fullname">Họ và tên</span
+            ><span id="uinfoName">—</span>
+          </div>
+          <div class="uinfo-row">
+            <span data-i18n="user_modal_username">Tên đăng nhập</span
+            ><span id="uinfoUsername">—</span>
+          </div>
+          <div class="uinfo-row">
+            <span data-i18n="user_modal_email">Email</span
+            ><span id="uinfoEmail">—</span>
+          </div>
+          <div class="uinfo-row">
+            <span data-i18n="user_modal_role">Vai trò</span
+            ><span id="uinfoRole">—</span>
+          </div>
+          <div class="uinfo-row">
+            <span data-i18n="user_modal_joindate">Ngày tham gia</span
+            ><span id="uinfoJoinDate">—</span>
+          </div>
+          <div class="uinfo-row">
+            <span data-i18n="user_modal_count">Số sản phẩm đang quản lý</span
+            ><span id="uinfoCount">0</span>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button
+            class="btn-ghost"
+            id="closeUserBtn2"
+            data-i18n="user_modal_close"
+          >
+            Đóng
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="toast" id="toast"></div>
+    <script src="auth.js"></script>
+    <script src="theme.js"></script>
+    <script src="userinfo.js"></script>
+    <script src="caidat.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        document.querySelectorAll("a").forEach((link) => {
+          const href = link.getAttribute("href");
+          if (
+            href &&
+            !href.startsWith("#") &&
+            !href.startsWith("http") &&
+            !link.target
+          ) {
+            link.addEventListener("click", (e) => {
+              e.preventDefault();
+              document.body.classList.add("fade-out");
+              setTimeout(() => {
+                window.location.href = href;
+              }, 300);
+            });
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

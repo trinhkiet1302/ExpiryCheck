@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="ExpiryCheck.jpg" />
+    <link rel="stylesheet" href="gioithieu.css" />
+    <link rel="stylesheet" href="common.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+    <title>Giới Thiệu Về ExpiryCheck</title>
+  </head>
+  <body>
+    <div class="navbar">
+      <div class="logo">
+        <i class="fa-regular fa-calendar-check"></i>
+        <span>ExpiryCheck</span>
+      </div>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html">Trang Chủ</a></li>
+
+          <li>
+            <a href="kiemtrahsd.html" class="require-login"> Kiểm Tra Ngay </a>
+          </li>
+          <li>
+            <a href="tinhnang.html" class="require-login"> Tính Năng </a>
+          </li>
+
+          <li>
+            <a href="huongdan.html" class="require-login"> Hướng Dẫn </a>
+          </li>
+
+          <li>
+            <a href="gioithieu.html" class="active"> Giới Thiệu </a>
+          </li>
+        </ul>
+      </nav>
+      <div id="navAuth">
+        <a class="nutBam" href="dangnhap.html">Đăng Nhập | Đăng Ký</a>
+      </div>
+    </div>
+    <div class="about-banner">
+      <div class="banner-content">
+        <h1 data-i18n="about_banner_title">Giới thiệu về ExpiryCheck</h1>
+        <p data-i18n="about_banner_desc">
+          Đồng hành cùng bạn trong việc bảo vệ sức khỏe bạn mỗi ngày.
+        </p>
+      </div>
+    </div>
+    <div class="about-page">
+      <h2 data-i18n="about_goals_title">Mục tiêu của website</h2>
+      <ul>
+        <li>
+          <i class="fa-solid fa-check"></i>
+          <span data-i18n="about_goal1"
+            >Hỗ trợ người dùng kiểm tra và theo dõi hạn sử dụng của sản
+            phẩm.</span
+          >
+        </li>
+        <li>
+          <i class="fa-solid fa-check"></i>
+          <span data-i18n="about_goal2"
+            >Giảm nguy cơ sử dụng thực phẩm, mỹ phẩm hoặc thuốc hết hạn.</span
+          >
+        </li>
+        <li>
+          <i class="fa-solid fa-check"></i>
+          <span data-i18n="about_goal3"
+            >Cung cấp giao diện trực quan, dễ sử dụng trên nhiều thiết bị.</span
+          >
+        </li>
+        <li>
+          <i class="fa-solid fa-check"></i>
+          <span data-i18n="about_goal4"
+            >Giúp người dùng quản lý sản phẩm hiệu quả, tiết kiệm thời
+            gian.</span
+          >
+        </li>
+        <li>
+          <i class="fa-solid fa-check"></i>
+          <span data-i18n="about_goal5"
+            >Nâng cao ý thức bảo vệ sức khỏe thông qua việc sử dụng sản phẩm còn
+            trong thời gian an toàn</span
+          >
+        </li>
+      </ul>
+    </div>
+    <form class="feedback-form">
+      <h2 data-i18n="about_feedback_title">Góp ý cho ADK Team</h2>
+      <p data-i18n="about_feedback_desc">
+        Chúng tôi rất mong nhận được sự góp của bạn để cải thiện website. Vui
+        lòng nhấn vào nút bên dưới để đóng góp ý kiến
+      </p>
+      <a
+        href="https://docs.google.com/forms/d/e/1FAIpQLSf_Jkq19RC2cjsyxK_dKVbJLdOZYjrCzTkqmpRvk34YoRPH7g/viewform"
+        target="_blank"
+        class="btn-feedback"
+        data-i18n="about_feedback_btn"
+      >
+        Đi đến biểu mẫu
+      </a>
+    </form>
+    <a href="index.html" class="nutbam">
+      <i class="fa-solid fa-arrow-left"></i>
+      <span data-i18n="about_back_btn">Quay về Trang chủ</span>
+    </a>
+    <!--THÔNG TIN NGƯỜI DÙNG -->
+    <div class="overlay" id="userOverlay">
+      <div class="modal">
+        <div class="modal-head">
+          <h3 data-i18n="user_modal_title">Thông tin người dùng</h3>
+          <button class="modal-close" id="closeUserModal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="uinfo-avatar" id="uinfoAvatar">ND</div>
+          <div class="uinfo-row">
+            <span data-i18n="user_modal_fullname">Họ và tên</span
+            ><span id="uinfoName">—</span>
+          </div>
+          <div class="uinfo-row">
+            <span data-i18n="user_modal_username">Tên đăng nhập</span
+            ><span id="uinfoUsername">—</span>
+          </div>
+          <div class="uinfo-row">
+            <span data-i18n="user_modal_email">Email</span
+            ><span id="uinfoEmail">—</span>
+          </div>
+          <div class="uinfo-row">
+            <span data-i18n="user_modal_role">Vai trò</span
+            ><span id="uinfoRole">—</span>
+          </div>
+          <div class="uinfo-row">
+            <span data-i18n="user_modal_joindate">Ngày tham gia</span
+            ><span id="uinfoJoinDate">—</span>
+          </div>
+          <div class="uinfo-row">
+            <span data-i18n="user_modal_count">Số sản phẩm đang quản lý</span
+            ><span id="uinfoCount">0</span>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button
+            class="btn-ghost"
+            id="closeUserBtn2"
+            data-i18n="user_modal_close"
+          >
+            Đóng
+          </button>
+        </div>
+      </div>
+    </div>
+    <script src="auth.js"></script>
+    <script src="theme.js"></script>
+    <script src="userinfo.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        document.querySelectorAll("a").forEach((link) => {
+          const href = link.getAttribute("href");
+          if (
+            href &&
+            !href.startsWith("#") &&
+            !href.startsWith("http") &&
+            !link.target
+          ) {
+            link.addEventListener("click", (e) => {
+              e.preventDefault();
+              document.body.classList.add("fade-out");
+              setTimeout(() => {
+                window.location.href = href;
+              }, 300);
+            });
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

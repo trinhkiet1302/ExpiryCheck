@@ -1,0 +1,543 @@
+
+.settings-menu {
+  position: relative;
+  display: inline-flex;
+}
+.settings-trigger {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid #e0e6e4;
+  background: #ffffff;
+  color: #0d7d79;
+  font-size: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.25s;
+}
+.settings-trigger:hover,
+.settings-menu:hover .settings-trigger {
+  background: #0d7d79;
+  color: #ffffff;
+  border-color: #0d7d79;
+  transform: rotate(35deg);
+}
+.settings-panel {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: 300px;
+  margin-top: 14px;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.18);
+  border: 1px solid #eef1f0;
+  padding: 8px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: 0.22s ease;
+  z-index: 500;
+}
+.settings-menu::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: 100%;
+  height: 14px;
+}
+.settings-menu:hover .settings-panel,
+.settings-panel:hover,
+.settings-panel:focus-within {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.settings-panel-title {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #90a19d;
+  padding: 10px 12px 6px;
+}
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+}
+.settings-row:hover {
+  background: #f4f9f8;
+}
+.settings-row .label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1f2937;
+}
+.settings-row .label i {
+  color: #0d7d79;
+  width: 18px;
+  text-align: center;
+}
+.settings-select {
+  border: 1px solid #e0e6e4;
+  background: #f4f9f8;
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-size: 13px;
+  color: #1f2937;
+  cursor: pointer;
+}
+/* Switch bật/tắt */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 42px;
+  height: 24px;
+  flex-shrink: 0;
+}
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.switch .slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background: #d7ddda;
+  border-radius: 30px;
+  transition: 0.25s;
+}
+.switch .slider::before {
+  content: "";
+  position: absolute;
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  top: 3px;
+  background: #ffffff;
+  border-radius: 50%;
+  transition: 0.25s;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+.switch input:checked + .slider {
+  background: #0d7d79;
+}
+.switch input:checked + .slider::before {
+  transform: translateX(18px);
+}
+.settings-divider {
+  height: 1px;
+  background: #eef1f0;
+  margin: 8px 4px;
+}
+.settings-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1f2937;
+  text-decoration: none;
+  transition: 0.2s;
+}
+.settings-link i {
+  color: #0d7d79;
+  width: 18px;
+  text-align: center;
+}
+.settings-link:hover {
+  background: #eef7f6;
+  color: #0d7d79;
+}
+
+@media (max-width: 480px) {
+  .settings-panel {
+    width: 240px;
+    right: -5px;
+  }
+
+  .settings-row {
+    padding: 9px 10px;
+  }
+
+  .settings-row .label {
+    font-size: 13px;
+  }
+
+  .settings-select {
+    font-size: 12px;
+    max-width: 100px;
+  }
+
+  .login-modal {
+    padding: 22px 16px;
+  }
+
+  .login-modal h3 {
+    font-size: 20px;
+  }
+
+  .login-modal p {
+    font-size: 14px;
+  }
+}
+
+body.dark-mode {
+  background: #0e1614;
+  color: #e5ece9;
+}
+body.dark-mode header:not(.header),
+body.dark-mode .navbar {
+  background: #131f1d;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.35);
+}
+body.dark-mode .logo,
+body.dark-mode .nav-links a {
+  color: #e5ece9;
+}
+body.dark-mode .nav-links a:hover,
+body.dark-mode .nav-links a.active {
+  color: #2fc7b3;
+}
+body.dark-mode .user-menu {
+  color: #2fc7b3;
+}
+body.dark-mode .logoutBtn {
+  background: #12615c;
+}
+body.dark-mode .logoutBtn:hover {
+  background: #0e4a46;
+}
+body.dark-mode .settings-trigger {
+  background: #131f1d;
+  border-color: #24322f;
+  color: #2fc7b3;
+}
+body.dark-mode .settings-panel {
+  background: #17211f;
+  border-color: #24322f;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.5);
+}
+body.dark-mode .settings-panel-title {
+  color: #6f8a83;
+}
+body.dark-mode .settings-row:hover {
+  background: #1c2825;
+}
+body.dark-mode .settings-row .label,
+body.dark-mode .settings-link {
+  color: #e5ece9;
+}
+body.dark-mode .settings-link:hover {
+  background: #1c2825;
+  color: #2fc7b3;
+}
+body.dark-mode .settings-select {
+  background: #0e1614;
+  border-color: #24322f;
+  color: #e5ece9;
+}
+body.dark-mode .settings-divider {
+  background: #24322f;
+}
+
+body.dark-mode .card,
+body.dark-mode .panel,
+body.dark-mode .profile-card,
+body.dark-mode .check-card,
+body.dark-mode .about-page,
+body.dark-mode .guide-container,
+body.dark-mode .feedback-form,
+body.dark-mode .stat-card,
+body.dark-mode .modal,
+body.dark-mode .faq-item,
+body.dark-mode .login-box,
+body.dark-mode .support-card,
+body.dark-mode .terms-box {
+  background: #17211f;
+  color: #e5ece9;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+body.dark-mode .about-page h2,
+body.dark-mode .guide-container h2,
+body.dark-mode .content h3,
+body.dark-mode .faq-question,
+body.dark-mode .panel-head h2,
+body.dark-mode .card-title,
+body.dark-mode .modal-head h3,
+body.dark-mode .terms-box h2,
+body.dark-mode .support-card h2 {
+  color: #2fc7b3;
+}
+body.dark-mode .content p,
+body.dark-mode .faq-answer,
+body.dark-mode p {
+  color: #a9bab5;
+}
+body.dark-mode .box,
+body.dark-mode .note,
+body.dark-mode .scan-result-info {
+  background: #1c2825;
+}
+body.dark-mode .field input,
+body.dark-mode .form-control,
+body.dark-mode select.filter-select,
+body.dark-mode .search-wrap input,
+body.dark-mode .input input {
+  background: #0e1614;
+  border-color: #24322f;
+  color: #e5ece9;
+}
+body.dark-mode .field label,
+body.dark-mode .uinfo-row span:first-child,
+body.dark-mode .label,
+body.dark-mode .search-wrap i {
+  color: #9db3ad;
+}
+body.dark-mode .btn-ghost {
+  background: #17211f;
+  border-color: #24322f;
+  color: #9db3ad;
+}
+body.dark-mode table thead th {
+  color: #9db3ad;
+  border-color: #24322f;
+}
+body.dark-mode tbody td {
+  border-color: #24322f;
+}
+body.dark-mode tbody tr:hover {
+  background: #1c2825;
+}
+body.dark-mode .uinfo-row {
+  border-color: #24322f;
+}
+body.dark-mode .overlay {
+  background: rgba(0, 0, 0, 0.65);
+}
+body.dark-mode footer {
+  background: #0a201f;
+}
+body.dark-mode .toast {
+  background: #123a3c;
+}
+body.dark-mode .chip {
+  background: #17211f;
+  border-color: #24322f;
+  color: #9db3ad;
+}
+body.dark-mode .icon-btn {
+  background: #17211f;
+  border-color: #24322f;
+  color: #9db3ad;
+}
+
+.login-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.login-overlay.show {
+  display: flex;
+}
+
+.login-modal {
+  width: 420px;
+  max-width: calc(100% - 30px);
+  padding: 30px;
+  background: #ffffff;
+  border-radius: 18px;
+  text-align: center;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+  animation: loginModalShow 0.25s ease;
+}
+
+.login-icon {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 15px;
+  border-radius: 50%;
+  background: #e8f7f6;
+  color: #0d817c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 25px;
+}
+
+.login-modal h3 {
+  margin: 0 0 10px;
+  color: #222;
+  font-size: 22px;
+}
+
+.login-modal p {
+  margin: 0 0 25px;
+  color: #666;
+  line-height: 1.6;
+}
+
+.login-modal-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.login-modal-buttons a,
+.login-modal-buttons button {
+  padding: 11px 20px;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn-login {
+  background: #0d817c;
+  color: #ffffff;
+}
+
+.btn-login:hover {
+  background: #096c68;
+}
+
+.btn-home {
+  background: #f1f1f1;
+  color: #333333;
+}
+
+.btn-home:hover {
+  background: #e5e5e5;
+}
+
+@keyframes loginModalShow {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+body.dark-mode .login-overlay {
+  background: rgba(0, 0, 0, 0.65);
+}
+
+body.dark-mode .login-modal {
+  background: #17211f;
+  color: #e5ece9;
+}
+
+body.dark-mode .login-modal h3 {
+  color: #2fc7b3;
+}
+
+body.dark-mode .login-modal p {
+  color: #a9bab5;
+}
+
+body.dark-mode .login-icon {
+  background: rgba(47, 199, 179, 0.15);
+  color: #2fc7b3;
+}
+
+body.dark-mode .btn-home {
+  background: #24322f;
+  color: #e5ece9;
+}
+
+body.dark-mode .btn-home:hover {
+  background: #30413d;
+}
+body.dark-mode .prod-name {
+  color: #e5ece9;
+}
+body.dark-mode .prod-cat {
+  color: #9db3ad;
+}
+body.dark-mode .modal-close {
+  color: #9db3ad;
+}
+body.dark-mode .modal-close:hover {
+  color: #2fc7b3;
+}
+body.dark-mode .empty-state {
+  color: #7f948e;
+}
+body.dark-mode .toolbar {
+  border-bottom-color: #24322f;
+}
+body.dark-mode .badge.ok {
+  background: rgba(31, 157, 85, 0.18);
+  color: #4ade80;
+}
+body.dark-mode .badge.warn {
+  background: rgba(192, 127, 10, 0.2);
+  color: #fbbf24;
+}
+body.dark-mode .badge.bad {
+  background: rgba(197, 58, 58, 0.2);
+  color: #f87171;
+}
+body.dark-mode .about-page li {
+  background: #1c2825;
+  color: #e5ece9;
+  border-left-color: #2fc7b3;
+}
+body.dark-mode .form-group label {
+  color: #e5ece9;
+}
+body.dark-mode .form-group label i {
+  color: #2fc7b3;
+}
+body.dark-mode .review-summary {
+  background: #17211f;
+  border-left-color: #2fc7b3;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+body.dark-mode .review-summary-score {
+  color: #2fc7b3;
+}
+body.dark-mode .review-summary-score .review-summary-max,
+body.dark-mode .review-summary-count {
+  color: #a9bab5;
+}
+body.dark-mode .review-summary-stat {
+  color: #e5ece9;
+}
+body.dark-mode .reviews-subtitle {
+  color: #a9bab5;
+}
+body.dark-mode .reviews {
+  background: #0e1614;
+}
+body.dark-mode .review-card-actions {
+  border-top-color: #24322f;
+}
+body.dark-mode .btn-review-cancel {
+  background: #17211f;
+  border-color: #24322f;
+  color: #a9bab5;
+}

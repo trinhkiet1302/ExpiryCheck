@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="icon" href="ExpiryCheck.jpg" />
+    <script
+      src="https://unpkg.com/html5-qrcode"
+      type="text/javascript"
+    ></script>
+    <link rel="stylesheet" href="kiemtrangay.css" />
+    <link rel="stylesheet" href="common.css" />
+  </head>
+  <body>
+    <div class="page-header-wrapper">
+      <header>
+        <div class="navbar">
+          <div class="logo">
+            <i class="fa-regular fa-calendar-check"></i>
+            <span>ExpiryCheck</span>
+          </div>
+          <nav>
+            <ul class="nav-links">
+              <li><a href="index.html">Trang Chủ</a></li>
+              <li>
+                <a href="kiemtrahsd.html" class="active">Kiểm Tra Ngay</a>
+              </li>
+              <li><a href="tinhnang.html">Tính Năng</a></li>
+              <li><a href="huongdan.html">Hướng Dẫn</a></li>
+              <li><a href="gioithieu.html">Giới Thiệu</a></li>
+            </ul>
+          </nav>
+          <div id="navAuth">
+            <a class="nutBam" href="dangnhap.html">Đăng Nhập | Đăng Ký</a>
+          </div>
+        </div>
+      </header>
+    </div>
+    <section class="hero-bg">
+      <div class="welcome-badge">
+        <i class="fa-solid fa-bolt"></i>
+        <span data-i18n="check_badge">Hệ thống nhận diện thời gian thực</span>
+      </div>
+      <h1 class="hero-text-main" data-i18n="check_hero_title">
+        Kiểm Tra Hạn Sử Dụng
+      </h1>
+    </section>
+    <div class="check-card">
+      <h2 class="card-title">
+        <i class="fa-solid fa-clipboard-check"></i>
+        <span data-i18n="check_card_title">KIỂM TRA HẠN SỬ DỤNG SẢN PHẨM</span>
+      </h2>
+
+      <div class="tab-bar">
+        <button id="btn-tab-scan" class="tab-btn" onclick="switchTab('scan')">
+          <i class="fa-solid fa-barcode"></i>
+          <span data-i18n="check_tab_scan">Quét Mã Vạch</span>
+        </button>
+        <button
+          id="btn-tab-manual"
+          class="tab-btn active"
+          onclick="switchTab('manual')"
+        >
+          <i class="fa-solid fa-pen-to-square"></i>
+          <span data-i18n="check_tab_manual">Nhập Thủ Công</span>
+        </button>
+      </div>
+      <div id="scanner-container">
+        <div id="reader"></div>
+        <p style="margin-top: 12px; color: #666; font-size: 13px">
+          <i class="fa-solid fa-camera"></i>
+          <span data-i18n="check_scan_hint_html"
+            >Đưa mã vạch của sản phẩm vào trước khung quét camera để nhận diện
+            tự động.</span
+          >
+        </p>
+        <div id="scanResultInfo" class="scan-result-info"></div>
+      </div>
+      <div class="manual-form-content">
+        <div class="form-group">
+          <label
+            ><i class="fa-solid fa-box-open"></i>
+            <span data-i18n="check_label_name">Tên sản phẩm</span></label
+          >
+          <input
+            type="text"
+            id="prodName"
+            class="form-control"
+            placeholder="Ví dụ: Sữa tươi Vinamilk, Kem chống nắng..."
+            data-i18n-placeholder="check_placeholder_name"
+          />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label
+              ><i class="fa-solid fa-calendar-day"></i>
+              <span data-i18n="check_label_nsx"
+                >Ngày sản xuất (NSX)</span
+              ></label
+            >
+            <input type="date" id="prodNSX" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label
+              ><i class="fa-solid fa-calendar-xmark"></i>
+              <span data-i18n="check_label_hsd">Ngày hết hạn (HSD)</span></label
+            >
+            <input type="date" id="prodHSD" class="form-control" />
+          </div>
+        </div>
+
+        <div class="check-buttons">
+          <button class="btn-submit-check" onclick="checkExpiryDate()">
+            <i class="fa-solid fa-circle-play"></i>
+            <span data-i18n="check_btn_start">BẮT ĐẦU KIỂM TRA</span>
+          </button>
+
+          <button class="btn-save-product" onclick="saveCheckedProduct()">
+            <i class="fa-solid fa-bookmark"></i>
+            <span data-i18n="check_btn_save">LƯU SẢN PHẨM</span>
+          </button>
+        </div>
+      </div>
+      <div id="resultBox" class="result-alert"></div>
+    </div>
+    <div class="overlay" id="userOverlay">
+      <div class="modal">
+        <div class="modal-head">
+          <h3 data-i18n="user_modal_title">Thông tin người dùng</h3>
+          <button class="modal-close" id="closeUserModal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="uinfo-avatar" id="uinfoAvatar">TK</div>
+          <div class="uinfo-row">
+            <span data-i18n="user_modal_fullname">Họ và tên</span
+            ><span id="uinfoName">—</span>
+          </div>
+          <div class="uinfo-row">
+            <span data-i18n="user_modal_username">Tên đăng nhập</span
+            ><span id="uinfoUsername">—</span>
+          </div>
+          <div class="uinfo-row">
+            <span data-i18n="user_modal_email">Email</span
+            ><span id="uinfoEmail">—</span>
+          </div>
+          <div class="uinfo-row">
+            <span data-i18n="user_modal_role">Vai trò</span
+            ><span id="uinfoRole">—</span>
+          </div>
+          <div class="uinfo-row">
+            <span data-i18n="user_modal_joindate">Ngày tham gia</span
+            ><span id="uinfoJoinDate">—</span>
+          </div>
+          <div class="uinfo-row">
+            <span data-i18n="user_modal_count">Số sản phẩm đang quản lý</span
+            ><span id="uinfoCount">0</span>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button
+            class="btn-ghost"
+            id="closeUserBtn2"
+            data-i18n="user_modal_close"
+          >
+            Đóng
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="toast" id="toast"></div>
+    <script src="auth.js"></script>
+    <script src="theme.js"></script>
+    <script src="userinfo.js"></script>
+    <script src="kiemtrangay.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        document.querySelectorAll("a").forEach((link) => {
+          const href = link.getAttribute("href");
+          if (
+            href &&
+            !href.startsWith("#") &&
+            !href.startsWith("http") &&
+            !link.target
+          ) {
+            link.addEventListener("click", (e) => {
+              e.preventDefault();
+              document.body.classList.add("fade-out");
+              setTimeout(() => {
+                window.location.href = href;
+              }, 300);
+            });
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

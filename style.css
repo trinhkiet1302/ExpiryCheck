@@ -1,0 +1,1425 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* =====================================================
+   BODY
+   ===================================================== */
+
+body {
+  opacity: 0;
+  animation: fadeIn 0.4s ease forwards;
+}
+
+body.fade-out {
+  animation: fadeOut 0.3s ease forwards;
+}
+
+/* =====================================================
+   HEADER
+   ===================================================== */
+
+.header {
+  min-height: 100vh;
+  background:
+    linear-gradient(
+      rgba(0, 0, 0, 0.55),
+      rgba(0, 0, 0, 0.55)
+    ),
+    url("bg.jpg");
+  background-size: 110%;
+  background-position: center top;
+  background-repeat: no-repeat;
+}
+
+/* =====================================================
+   NAVBAR
+   ===================================================== */
+
+.navbar {
+  height: 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 60px;
+  background: #ffffff;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* LOGO */
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 22px;
+  color: #0d7d79;
+  font-weight: bold;
+}
+
+.logo i {
+  font-size: 20px;
+}
+
+/* MENU */
+
+.nav-links {
+  display: flex;
+  gap: 40px;
+  list-style: none;
+  align-items: center;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #333;
+  font-size: 17px;
+  font-weight: 600;
+  padding: 8px 16px;
+  white-space: nowrap;
+  position: relative;
+  transition: 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: #0d7d79;
+}
+
+.nav-links a.active::after {
+  content: "";
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 0;
+  height: 3px;
+  background: #0d7d79;
+  border-radius: 3px;
+}
+
+/* USER */
+
+#navAuth {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  white-space: nowrap;
+}
+
+.user-menu {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  color: #0d7d79;
+  padding: 6px 10px;
+  border-radius: 10px;
+  transition: 0.2s;
+}
+
+.user-menu:hover {
+  background: #eef7f6;
+}
+
+.user-menu i {
+  font-size: 28px;
+}
+
+/* LOGOUT */
+
+.logoutBtn {
+  background: #0d8f89;
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 25px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.logoutBtn:hover {
+  background: #0d7d79;
+}
+
+/* =====================================================
+   NÚT BẤM
+   ===================================================== */
+
+.nutBam {
+  display: block;
+  width: 230px;
+  margin: 40px auto;
+  padding: 15px 25px;
+  text-align: center;
+  text-decoration: none;
+  background: #0b7d79;
+  color: white;
+  border-radius: 40px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.nutBam:hover {
+  background: #0f9c95;
+  transform: translateY(-3px);
+}
+
+/* =====================================================
+   HERO
+   ===================================================== */
+
+.hero {
+  min-height: calc(100vh - 80px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #ffffff;
+}
+
+.hero-text {
+  margin-top: 90px;
+  width: 700px;
+}
+
+.hero-text h1 {
+  color: #ffffff;
+  font-size: 56px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+.hero-text p {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 35px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* NÚT KIỂM TRA */
+
+.kiemtra {
+  display: inline-block;
+  background: #15757c;
+  color: #ffffff;
+  padding: 18px 40px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.kiemtra:hover {
+  background: #0d5b60;
+  transform: translateY(-2px);
+}
+
+/* =====================================================
+   FEATURES
+   ===================================================== */
+
+.features {
+  padding: 60px 80px;
+  text-align: center;
+}
+
+.features h2 {
+  color: #15757c;
+  margin-bottom: 40px;
+}
+
+.cards {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.card {
+  width: 320px;
+  padding: 35px;
+  background: white;
+  border-radius: 18px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.08);
+  transition: 0.3s;
+}
+
+.card i {
+  font-size: 40px;
+  color: #15757c;
+  margin-bottom: 15px;
+}
+
+.card h3 {
+  margin-bottom: 10px;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+}
+
+/* =====================================================
+   FOOTER
+   ===================================================== */
+
+footer {
+  background: #15757c;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+/* =====================================================
+   MODAL THÔNG TIN NGƯỜI DÙNG
+   ===================================================== */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(11, 44, 41, 0.45);
+  z-index: 100;
+}
+
+.overlay.show {
+  display: flex;
+}
+
+.modal {
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 26px;
+  border-bottom: 1px solid #eef1f0;
+}
+
+.modal-head h3 {
+  margin: 0;
+  color: #0d7d79;
+  font-size: 19px;
+}
+
+.modal-close {
+  padding: 0;
+  background: none;
+  border: none;
+  color: #4b6863;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.modal-body {
+  padding: 24px 26px;
+}
+
+.modal-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 16px 26px 24px;
+}
+
+.btn-ghost {
+  padding: 11px 20px;
+  background: #fff;
+  border: 1px solid #e0e6e4;
+  border-radius: 10px;
+  color: #4b6863;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-ghost:hover {
+  color: #15757c;
+  border-color: #0f9c95;
+}
+
+/* AVATAR */
+
+.uinfo-avatar {
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+  background: #0d7d79;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+/* THÔNG TIN */
+
+.uinfo-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 11px 0;
+  border-bottom: 1px solid #eef1f0;
+  font-size: 14px;
+}
+
+.uinfo-row:last-child {
+  border-bottom: none;
+}
+
+.uinfo-row span:first-child {
+  color: #4b6863;
+  font-weight: 600;
+}
+
+.uinfo-row span:last-child {
+  font-weight: 700;
+}
+
+/* =====================================================
+   LOGIN REQUIRED MODAL
+   ===================================================== */
+
+.login-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(11, 44, 41, 0.55);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: 0.25s ease;
+  z-index: 9999;
+}
+
+.login-overlay.show {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.login-modal {
+  width: 100%;
+  max-width: 420px;
+  padding: 32px;
+  background: #ffffff;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+  transform: translateY(-15px) scale(0.97);
+  transition: 0.25s ease;
+}
+
+.login-overlay.show .login-modal {
+  transform: translateY(0) scale(1);
+}
+
+/* ICON */
+
+.login-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #e9f7f5;
+  color: #0d7d79;
+  font-size: 25px;
+}
+
+.login-modal h3 {
+  margin: 0 0 10px;
+  color: #1f2937;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.login-modal p {
+  margin: 0 0 25px;
+  color: #667773;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* NÚT LOGIN */
+
+.login-modal-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.btn-login {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 125px;
+  padding: 11px 18px;
+  border-radius: 10px;
+  background: #0d7d79;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.btn-login:hover {
+  background: #096864;
+  transform: translateY(-1px);
+}
+
+/* NÚT VỀ TRANG CHỦ */
+
+.btn-home {
+  min-width: 125px;
+  padding: 11px 18px;
+  border: 1px solid #d8e2df;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #526b67;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.btn-home:hover {
+  background: #f2f7f6;
+  border-color: #0d7d79;
+  color: #0d7d79;
+}
+
+/* =====================================================
+   REVIEWS
+   ===================================================== */
+
+.reviews {
+  padding: 60px 80px 80px;
+  text-align: center;
+  background: #f4f7f6;
+}
+
+.reviews h2 {
+  color: #15757c;
+  margin-bottom: 10px;
+}
+
+.reviews-subtitle {
+  max-width: 620px;
+  margin: 0 auto 36px;
+  color: #5c706c;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* =====================================================
+   REVIEW SUMMARY
+   ===================================================== */
+
+.review-summary {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  max-width: 1100px;
+  margin: 0 auto 40px;
+  padding: 32px 40px;
+  background: #ffffff;
+  border-left: 5px solid #15757c;
+  border-radius: 14px;
+  box-shadow: 0 0 18px rgba(0, 0, 0, 0.06);
+  text-align: left;
+  flex-wrap: wrap;
+}
+
+.review-summary-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 180px;
+}
+
+.review-summary-score {
+  font-size: 46px;
+  font-weight: 800;
+  color: #15757c;
+  line-height: 1;
+}
+
+.review-summary-score .review-summary-max {
+  font-size: 24px;
+  font-weight: 700;
+  color: #4b6863;
+}
+
+.review-summary-stars {
+  font-size: 20px;
+  color: #f5b301;
+  letter-spacing: 4px;
+}
+
+.review-summary-count {
+  font-size: 14px;
+  color: #4b6863;
+  font-weight: 600;
+}
+
+.review-summary-right {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+  min-width: 260px;
+}
+
+.review-summary-stat {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.review-summary-stat i {
+  color: #1f9d55;
+  font-size: 17px;
+}
+
+/* =====================================================
+   REVIEW LAYOUT
+   ===================================================== */
+
+.review-layout {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 30px;
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: left;
+  align-items: start;
+}
+
+/* =====================================================
+   REVIEW FORM
+   ===================================================== */
+
+.review-form,
+.review-login-prompt {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 30px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.08);
+}
+
+.review-form h3 {
+  color: #1f2937;
+  font-size: 18px;
+  margin-bottom: 16px;
+}
+
+/* SAO */
+
+.star-rating {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.star-rating input {
+  display: none;
+}
+
+.star-rating label {
+  font-size: 30px;
+  color: #d7ddda;
+  cursor: pointer;
+  transition: 0.15s;
+}
+
+.star-rating input:checked ~ label,
+.star-rating label:hover,
+.star-rating label:hover ~ label {
+  color: #f5b301;
+}
+
+/* TEXTAREA */
+
+.review-textarea {
+  width: 100%;
+  min-height: 90px;
+  padding: 12px 14px;
+  border: 1px solid #e0e6e4;
+  border-radius: 10px;
+  font-size: 14px;
+  font-family: inherit;
+  resize: vertical;
+  transition: 0.2s;
+}
+
+.review-textarea:focus {
+  outline: none;
+  border-color: #15757c;
+}
+
+/* MESSAGE */
+
+.review-form-msg {
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 10px;
+  display: none;
+}
+
+.review-form-msg.show {
+  display: block;
+}
+
+.review-form-msg.error {
+  color: #c53a3a;
+}
+
+.review-form-msg.success {
+  color: #2e7d32;
+}
+
+/* BUTTON SUBMIT */
+
+.btn-review-submit {
+  margin-top: 14px;
+  width: 100%;
+  padding: 13px 20px;
+  border: none;
+  border-radius: 10px;
+  background: #0d7d79;
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-review-submit:hover {
+  background: #0b625f;
+}
+
+/* LOGIN PROMPT */
+
+.review-login-prompt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #4b6863;
+  font-size: 14px;
+}
+
+.review-login-prompt i {
+  color: #0d7d79;
+  font-size: 22px;
+}
+
+.review-login-prompt a {
+  color: #0d7d79;
+  font-weight: 700;
+}
+
+/* =====================================================
+   REVIEW LIST
+   ===================================================== */
+
+.review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.review-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 20px 24px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.06);
+}
+
+.review-card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.review-avatar {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  border-radius: 50%;
+  background: #0d7d79;
+  color: #fff;
+  font-weight: 800;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.review-meta {
+  flex: 1;
+}
+
+.review-name {
+  font-weight: 700;
+  color: #1f2937;
+  font-size: 15px;
+}
+
+.review-stars {
+  color: #f5b301;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.review-date {
+  font-size: 12px;
+  color: #90a19d;
+  white-space: nowrap;
+}
+
+.review-comment {
+  color: #4b6863;
+  font-size: 14.5px;
+  line-height: 1.7;
+}
+
+/* EMPTY */
+
+.review-empty {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 40px 20px;
+  text-align: center;
+  color: #90a19d;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.06);
+}
+
+.review-empty i {
+  display: block;
+  font-size: 30px;
+  margin-bottom: 10px;
+  opacity: 0.5;
+}
+
+/* =====================================================
+   REVIEW ACTIONS
+   ===================================================== */
+
+.review-card-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #eef1f0;
+}
+
+.review-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  padding: 4px 2px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.edit-review-btn {
+  color: #15757c;
+}
+
+.edit-review-btn:hover {
+  color: #0b625f;
+}
+
+.delete-review-btn {
+  color: #c53a3a;
+}
+
+.delete-review-btn:hover {
+  color: #9c2c2c;
+}
+
+/* =====================================================
+   REVIEW EDIT BUTTONS
+   ===================================================== */
+
+.review-form-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.review-form-buttons .btn-review-submit {
+  margin-top: 0;
+  flex: 1;
+}
+
+.btn-review-cancel {
+  padding: 13px 20px;
+  border: 1px solid #e0e6e4;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #4b6863;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-review-cancel:hover {
+  border-color: #c53a3a;
+  color: #c53a3a;
+}
+
+/* =====================================================
+   ANIMATION
+   ===================================================== */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+/* =====================================================
+   MOBILE
+   ===================================================== */
+
+@media (max-width: 768px) {
+
+  /* NAVBAR */
+
+  .navbar {
+    height: auto;
+    min-height: 70px;
+    padding: 12px 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .logo {
+    font-size: 19px;
+  }
+
+  .logo i {
+    font-size: 18px;
+  }
+
+  #navAuth {
+    margin-left: auto;
+    gap: 8px;
+  }
+
+  .user-menu {
+    font-size: 13px;
+    gap: 5px;
+  }
+
+  .user-menu i {
+    font-size: 24px;
+  }
+
+  .logoutBtn {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  .nav-links {
+    width: 100%;
+    order: 3;
+    justify-content: center;
+    gap: 2px;
+    flex-wrap: wrap;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+    padding: 6px 7px;
+  }
+
+  .nav-links a.active::after {
+    left: 7px;
+    right: 7px;
+    height: 2px;
+  }
+
+  /* HEADER */
+
+  .header {
+    background-size: cover;
+    background-position: center;
+  }
+
+  /* HERO */
+
+  .hero {
+    min-height: calc(100vh - 100px);
+    padding: 30px 20px;
+  }
+
+  .hero-text {
+    width: 100%;
+    margin-top: 20px;
+  }
+
+  .hero-text h1 {
+    font-size: 38px;
+    line-height: 1.2;
+    margin-bottom: 15px;
+  }
+
+  .hero-text p {
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+  }
+
+  .kiemtra {
+    padding: 14px 28px;
+    font-size: 16px;
+  }
+
+  /* FEATURES */
+
+  .features {
+    padding: 45px 20px;
+  }
+
+  .features h2 {
+    font-size: 25px;
+    margin-bottom: 30px;
+  }
+
+  .cards {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 350px;
+    padding: 28px 22px;
+  }
+
+  /* REVIEWS */
+
+  .reviews {
+    padding: 45px 20px 60px;
+  }
+
+  .reviews h2 {
+    font-size: 25px;
+  }
+
+  .reviews-subtitle {
+    font-size: 14px;
+    margin-bottom: 25px;
+  }
+
+  .review-summary {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 25px 20px;
+    margin-bottom: 30px;
+  }
+
+  .review-summary-left {
+    min-width: auto;
+  }
+
+  .review-summary-right {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .review-summary-score {
+    font-size: 40px;
+  }
+
+  .review-summary-stars {
+    font-size: 18px;
+  }
+
+  /* REVIEW LAYOUT */
+
+  .review-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .review-form,
+  .review-login-prompt {
+    padding: 22px;
+  }
+
+  /* REVIEW CARD */
+
+  .review-card {
+    padding: 17px;
+  }
+
+  .review-comment {
+    font-size: 14px;
+  }
+
+  /* MODAL */
+
+  .modal {
+    border-radius: 14px;
+  }
+
+  .modal-head,
+  .modal-body,
+  .modal-foot {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .modal-foot {
+    flex-direction: column;
+  }
+
+  .modal-foot button {
+    width: 100%;
+  }
+
+  /* LOGIN MODAL */
+
+  .login-modal {
+    padding: 26px 20px;
+  }
+
+  .login-modal-buttons {
+    flex-direction: column;
+  }
+
+  .btn-login,
+  .btn-home {
+    width: 100%;
+  }
+
+  /* FOOTER */
+
+  footer {
+    padding: 18px 15px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+}
+
+/* =====================================================
+   MOBILE NHỎ
+   ===================================================== */
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 768px) {
+
+  /* HEADER */
+  .header {
+    min-height: 100vh;
+    background-size: cover;
+    background-position: center;
+  }
+
+  /* NAVBAR */
+  .navbar {
+    height: auto;
+    min-height: 70px;
+    padding: 12px 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .logo {
+    font-size: 19px;
+  }
+
+  .logo i {
+    font-size: 18px;
+  }
+
+  .nav-links {
+    width: 100%;
+    justify-content: center;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+
+  .nav-links a {
+    font-size: 14px;
+    padding: 6px 8px;
+  }
+
+  #navAuth {
+    gap: 8px;
+    font-size: 13px;
+  }
+
+  .user-menu {
+    padding: 5px;
+  }
+
+  .user-menu i {
+    font-size: 22px;
+  }
+
+  .logoutBtn {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: calc(100vh - 120px);
+    padding: 30px 20px;
+  }
+
+  .hero-text {
+    width: 100%;
+    margin-top: 20px;
+  }
+
+  .hero-text h1 {
+    font-size: 36px;
+    line-height: 1.2;
+  }
+
+  .hero-text p {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .kiemtra {
+    padding: 14px 28px;
+    font-size: 16px;
+  }
+
+  /* FEATURES */
+  .features {
+    padding: 45px 20px;
+  }
+
+  .features h2 {
+    font-size: 26px;
+    margin-bottom: 30px;
+  }
+
+  .cards {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 350px;
+    padding: 28px 22px;
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 18px 15px;
+    font-size: 13px;
+  }
+
+  /* MODAL USER */
+  .overlay {
+    padding: 15px;
+  }
+
+  .modal {
+    width: 100%;
+    max-width: 360px;
+  }
+
+  .modal-head {
+    padding: 18px 20px;
+  }
+
+  .modal-body {
+    padding: 20px;
+  }
+
+  .modal-foot {
+    padding: 15px 20px 20px;
+  }
+
+  .uinfo-row {
+    gap: 15px;
+  }
+
+  .uinfo-row span:last-child {
+    text-align: right;
+    word-break: break-word;
+  }
+
+  /* LOGIN MODAL */
+  .login-modal {
+    max-width: 360px;
+    padding: 25px 20px;
+  }
+
+  .login-modal h3 {
+    font-size: 20px;
+  }
+
+  .login-modal p {
+    font-size: 14px;
+  }
+
+  .login-modal-buttons {
+    flex-direction: column;
+  }
+
+  .btn-login,
+  .btn-home {
+    width: 100%;
+  }
+
+  /* REVIEWS */
+  .reviews {
+    padding: 45px 20px 60px;
+  }
+
+  .reviews h2 {
+    font-size: 26px;
+  }
+
+  .reviews-subtitle {
+    font-size: 14px;
+  }
+
+  .review-summary {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 25px 20px;
+  }
+
+  .review-summary-left {
+    min-width: 0;
+  }
+
+  .review-summary-right {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .review-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .review-form,
+  .review-login-prompt {
+    padding: 22px 18px;
+  }
+  .review-card {
+    padding: 18px;
+  }
+  .review-card-head {
+    align-items: flex-start;
+  }
+  .review-date {
+    font-size: 11px;
+  }
+  .review-comment {
+    font-size: 14px;
+  }
+  .review-form-buttons {
+    flex-direction: column;
+  }
+  .review-form-buttons button {
+    width: 100%;
+  }
+}
+@media (max-width: 480px) {
+  .navbar {
+    padding: 10px 12px;
+  }
+  .logo {
+    font-size: 17px;
+  }
+  .nav-links {
+    gap: 2px;
+  }
+  .nav-links a {
+    font-size: 12px;
+    padding: 5px 6px;
+  }
+  #navAuth {
+    width: 100%;
+    justify-content: center;
+  }
+  .hero-text h1 {
+    font-size: 30px;
+  }
+  .hero-text p {
+    font-size: 15px;
+  }
+  .kiemtra {
+    font-size: 15px;
+    padding: 13px 24px;
+  }
+  .review-summary-score {
+    font-size: 38px;
+  }
+  .review-summary-stars {
+    font-size: 17px;
+  }
+}

@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ExpiryCheck — Tính Năng</title>
+    <link rel="stylesheet" href="common.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="tinhnang.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="navbar">
+        <div class="logo">
+          <i class="fa-regular fa-calendar-check"></i>
+          <span>ExpiryCheck</span>
+        </div>
+        <nav>
+          <ul class="nav-links">
+            <li><a href="index.html">Trang Chủ</a></li>
+
+            <li>
+              <a href="kiemtrahsd.html" class="require-login">
+                Kiểm Tra Ngay
+              </a>
+            </li>
+
+            <li>
+              <a href="tinhnang.html" class="active require-login">
+                Tính Năng
+              </a>
+            </li>
+
+            <li><a href="huongdan.html">Hướng Dẫn</a></li>
+
+            <li><a href="gioithieu.html">Giới Thiệu</a></li>
+          </ul>
+        </nav>
+        <div id="navAuth">
+          <a class="nutBam" href="dangnhap.html">Đăng Nhập | Đăng Ký</a>
+        </div>
+      </div>
+      <div class="hero">
+        <div class="hero-text">
+          <h1 data-i18n="features_hero_title">
+            Quản Lý Sản Phẩm &amp; Hạn Sử Dụng
+          </h1>
+          <p data-i18n="features_hero_desc">
+            Thêm, sửa, xóa sản phẩm; lọc theo trạng thái hạn dùng và tra cứu
+            nhanh theo tên — tất cả tại một nơi.
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="stats-row" id="statsRow"></section>
+
+      <section class="panel">
+        <div class="toolbar">
+          <div class="search-wrap">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Tìm theo tên sản phẩm..."
+              data-i18n-placeholder="features_search_placeholder"
+            />
+          </div>
+          <select class="filter-select" id="categoryFilter">
+            <option value="all" data-i18n="features_filter_all_cat">
+              Tất cả danh mục
+            </option>
+          </select>
+          <button class="btn-primary" id="addBtn">
+            <i class="fa-solid fa-plus"></i>
+            <span data-i18n="features_add_btn">Thêm sản phẩm</span>
+          </button>
+        </div>
+        <div class="chip-filters" id="statusChips">
+          <div
+            class="chip active"
+            data-status="all"
+            data-i18n="features_chip_all"
+          >
+            Tất cả
+          </div>
+          <div class="chip" data-status="ok" data-i18n="features_chip_ok">
+            Còn hạn
+          </div>
+          <div class="chip" data-status="warn" data-i18n="features_chip_warn">
+            Gần hết hạn
+          </div>
+          <div class="chip" data-status="bad" data-i18n="features_chip_bad">
+            Hết hạn
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="features_th_name">Sản phẩm</th>
+                <th data-i18n="features_th_category">Danh mục</th>
+                <th data-i18n="features_th_qty">Số lượng</th>
+                <th data-i18n="features_th_expiry">Ngày hết hạn</th>
+                <th data-i18n="features_th_status">Trạng thái</th>
+                <th data-i18n="features_th_action">Hành động</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+          <div class="empty-state" id="emptyState" style="display: none">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <div data-i18n="features_empty">
+              Không tìm thấy sản phẩm phù hợp.
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="overlay" id="productOverlay">
+      <div class="modal">
+        <div class="modal-head">
+          <h3 id="modalTitle" data-i18n="features_modal_add_title">
+            Thêm sản phẩm
+          </h3>
+          <button class="modal-close" id="closeProductModal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="field">
+            <label data-i18n="features_field_name">Tên sản phẩm</label>
+            <input
+              type="text"
+              id="f_name"
+              placeholder="Ví dụ: Sữa tươi Vinamilk"
+              data-i18n-placeholder="features_field_name_ph"
+            />
+          </div>
+          <div class="field">
+            <label data-i18n="features_field_category">Danh mục</label>
+            <input
+              type="text"
+              id="f_category"
+              placeholder="Ví dụ: Sữa &amp; Chế phẩm"
+              data-i18n-placeholder="features_field_category_ph"
+            />
+          </div>
+          <div class="field">
+            <label data-i18n="features_field_qty">Số lượng</label>
+            <input type="number" id="f_qty" min="0" placeholder="0" />
+          </div>
+          <div class="field">
+            <label data-i18n="features_field_expiry">Ngày hết hạn</label>
+            <input type="date" id="f_date" />
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button
+            class="btn-ghost"
+            id="cancelProduct"
+            data-i18n="features_btn_cancel"
+          >
+            Hủy
+          </button>
+          <button
+            class="btn-primary"
+            id="saveProduct"
+            data-i18n="features_btn_save"
+          >
+            Lưu sản phẩm
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- USER INFO MODAL -->
+    <div class="overlay" id="userOverlay">
+      <div class="modal">
+        <div class="modal-head">
+          <h3 data-i18n="user_modal_title">Thông tin người dùng</h3>
+          <button class="modal-close" id="closeUserModal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="uinfo-avatar" id="uinfoAvatar">TK</div>
+          <div class="uinfo-row">
+            <span data-i18n="user_modal_fullname">Họ và tên</span
+            ><span id="uinfoName">—</span>
+          </div>
+          <div class="uinfo-row">
+            <span data-i18n="user_modal_username">Tên đăng nhập</span
+            ><span id="uinfoUsername">—</span>
+          </div>
+          <div class="uinfo-row">
+            <span data-i18n="user_modal_email">Email</span
+            ><span id="uinfoEmail">—</span>
+          </div>
+          <div class="uinfo-row">
+            <span data-i18n="user_modal_role">Vai trò</span
+            ><span id="uinfoRole">—</span>
+          </div>
+          <div class="uinfo-row">
+            <span data-i18n="user_modal_joindate">Ngày tham gia</span
+            ><span id="uinfoJoinDate">—</span>
+          </div>
+          <div class="uinfo-row">
+            <span data-i18n="user_modal_count">Số sản phẩm đang quản lý</span
+            ><span id="uinfoCount">0</span>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button
+            class="btn-ghost"
+            id="closeUserBtn2"
+            data-i18n="user_modal_close"
+          >
+            Đóng
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- LOGIN REQUIRED MODAL -->
+    <div class="login-overlay" id="loginRequiredModal">
+      <div class="login-modal">
+        <div class="login-icon">
+          <i class="fa-solid fa-lock"></i>
+        </div>
+
+        <h3 data-i18n="login_required_title">Vui lòng đăng nhập</h3>
+
+        <p data-i18n="login_required_desc">
+          Vui lòng đăng nhập để tiếp tục sử dụng dịch vụ.
+        </p>
+
+        <div class="login-modal-buttons">
+          <a href="dangnhap.html" class="btn-login">
+            <i class="fa-solid fa-right-to-bracket"></i>
+            <span data-i18n="login_required_btn">Đăng nhập</span>
+          </a>
+
+          <button
+            type="button"
+            class="btn-home"
+            id="closeLoginModal"
+            data-i18n="login_required_home"
+          >
+            Về trang chủ
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="toast" id="toast"></div>
+    <script src="auth.js"></script>
+    <script src="theme.js"></script>
+    <script src="userinfo.js"></script>
+    <script src="tinhnang.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const loginModal = document.getElementById("loginRequiredModal");
+        const closeLoginModal = document.getElementById("closeLoginModal");
+
+        document.querySelectorAll(".require-login").forEach((link) => {
+          link.addEventListener("click", (e) => {
+            const user =
+              typeof getCurrentUser === "function" ? getCurrentUser() : null;
+
+            if (user) {
+              return;
+            }
+            e.preventDefault();
+
+            if (loginModal) {
+              loginModal.classList.add("show");
+            }
+          });
+        });
+
+        document.querySelectorAll("a").forEach((link) => {
+          const href = link.getAttribute("href");
+
+          if (
+            !href ||
+            href.startsWith("#") ||
+            href.startsWith("http") ||
+            link.target ||
+            link.classList.contains("require-login")
+          ) {
+            return;
+          }
+
+          link.addEventListener("click", (e) => {
+            e.preventDefault();
+
+            document.body.classList.add("fade-out");
+
+            setTimeout(() => {
+              window.location.href = href;
+            }, 300);
+          });
+        });
+
+        const loginBtn = document.querySelector(".btn-login");
+
+        if (loginBtn) {
+          loginBtn.addEventListener("click", () => {
+            window.location.href = "dangnhap.html";
+          });
+        }
+
+        if (closeLoginModal) {
+          closeLoginModal.addEventListener("click", () => {
+            window.location.href = "index.html";
+          });
+        }
+
+        if (loginModal) {
+          loginModal.addEventListener("click", (e) => {
+            if (e.target === loginModal) {
+              loginModal.classList.remove("show");
+            }
+          });
+        }
+      });
+    </script>
+  </body>
+</html>
